@@ -4,7 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { Inter as FontSans } from "next/font/google";
+import { Inter as FontSans, Figtree } from "next/font/google";
 import "./globals.css";
 
 const fontSans = FontSans({
@@ -12,16 +12,23 @@ const fontSans = FontSans({
   variable: "--font-sans",
 });
 
+const fontFigtree = Figtree({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700", "800", "900"],
+  variable: "--font-figtree",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(DATA.url),
   title: {
-    default: DATA.name,
+    default: `${DATA.name} - Full-Stack Engineer, Web3 Specialist & AI Builder`,
     template: `%s | ${DATA.name}`,
   },
-  description: DATA.description,
+  description: `${DATA.description} - Full-Stack Engineer, Web3 Specialist, and AI Builder based in Chennai, India.`,
   openGraph: {
-    title: `${DATA.name}`,
-    description: DATA.description,
+    title: `${DATA.name} - Full-Stack Engineer, Web3 Specialist & AI Builder`,
+    description: "Full-Stack Engineer, Web3 Specialist, and AI Builder.",
     url: DATA.url,
     siteName: `${DATA.name}`,
     locale: "en_US",
@@ -58,7 +65,8 @@ export default function RootLayout({
       <body
         className={cn(
           "min-h-screen bg-background font-sans antialiased mx-auto",
-          fontSans.variable
+          fontSans.variable,
+          fontFigtree.variable
         )}>
         <ThemeProvider attribute="class" defaultTheme="light">
           <TooltipProvider delayDuration={0}>
