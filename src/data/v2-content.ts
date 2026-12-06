@@ -73,16 +73,16 @@ export const V2_CONTENT: Record<Lang, V2Translation> = {
         value: "Node.js, Express.js, REST APIs, Microservices, Authentication",
       },
       {
-        label: "Web3 / Blockchain",
-        value: "Ether.js, Wagmi, Hardhat, Smart Contracts, BSC, EVM Protocols",
-      },
-      {
         label: "Databases",
         value: "MongoDB, PostgreSQL, Redis",
       },
       {
         label: "Tools & DevOps",
         value: "Git & GitHub, Figma, Cursor, Docker, Vercel, CI/CD",
+      },
+      {
+        label: "Web3 / Blockchain",
+        value: "Ether.js, Wagmi, Hardhat, Smart Contracts, BSC, EVM Protocols",
       },
     ],
     expTitle: "Experience",
@@ -220,16 +220,16 @@ export const V2_CONTENT: Record<Lang, V2Translation> = {
         value: "Node.js, Express.js, REST APIs, マイクロサービス, 認証基盤",
       },
       {
-        label: "Web3 / ブロックチェーン",
-        value: "Ether.js, Wagmi, Hardhat, スマートコントラクト, BSC, EVMプロトコル",
-      },
-      {
         label: "データベース",
         value: "MongoDB, PostgreSQL, Redis",
       },
       {
         label: "ツール & DevOps",
         value: "Git & GitHub, Figma, Cursor, Docker, Vercel, CI/CD",
+      },
+      {
+        label: "Web3 / ブロックチェーン",
+        value: "Ether.js, Wagmi, Hardhat, スマートコントラクト, BSC, EVMプロトコル",
       },
     ],
     expTitle: "経歴",

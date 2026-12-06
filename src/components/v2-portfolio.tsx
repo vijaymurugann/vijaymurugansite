@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useTheme } from "next-themes";
-import { Lang, V2_CONTENT } from "@/data/v2-content";
+import { V2_CONTENT } from "@/data/v2-content";
 
 // Minimal SVG icons matching Anand Mohanan's Tabler-style clean strokes
 function GithubIcon() {
@@ -146,28 +146,18 @@ function MoonIcon() {
 }
 
 export default function V2Portfolio() {
-  const [lang, setLang] = useState<Lang>("en");
   const [mounted, setMounted] = useState(false);
   const { resolvedTheme, setTheme } = useTheme();
 
   useEffect(() => {
     setMounted(true);
-    const savedLang = localStorage.getItem("v2_portfolio_lang");
-    if (savedLang === "en" || savedLang === "jp") {
-      setLang(savedLang);
-    }
   }, []);
-
-  const handleLangSwitch = (target: Lang) => {
-    setLang(target);
-    localStorage.setItem("v2_portfolio_lang", target);
-  };
 
   const toggleTheme = () => {
     setTheme(resolvedTheme === "dark" ? "light" : "dark");
   };
 
-  const content = V2_CONTENT[lang];
+  const content = V2_CONTENT.en;
 
   return (
     <main className="max-w-[680px] mx-auto px-6 pt-11 pb-16 selection:bg-neutral-800 selection:text-white dark:selection:bg-neutral-200 dark:selection:text-black">
@@ -208,38 +198,6 @@ export default function V2Portfolio() {
                 {resolvedTheme === "dark" ? <SunIcon /> : <MoonIcon />}
               </button>
             )}
-
-            {/* Language Toggle Pill */}
-            <div
-              className="inline-flex items-center border border-[#ece9e9] dark:border-[#323232] rounded-full p-1 bg-[#fbfefb] dark:bg-black"
-              role="group"
-              aria-label="Language switcher"
-            >
-              <button
-                type="button"
-                onClick={() => handleLangSwitch("en")}
-                className={`text-xs tracking-wider px-2.5 py-1 rounded-full cursor-pointer transition-all ${
-                  lang === "en"
-                    ? "bg-[#282728] text-[#fbfefb] dark:bg-[#e6e6e6] dark:text-black font-semibold opacity-100"
-                    : "opacity-60 hover:opacity-100"
-                }`}
-                aria-pressed={lang === "en"}
-              >
-                EN
-              </button>
-              <button
-                type="button"
-                onClick={() => handleLangSwitch("jp")}
-                className={`text-xs tracking-wider px-2.5 py-1 rounded-full cursor-pointer transition-all ${
-                  lang === "jp"
-                    ? "bg-[#282728] text-[#fbfefb] dark:bg-[#e6e6e6] dark:text-black font-semibold opacity-100"
-                    : "opacity-60 hover:opacity-100"
-                }`}
-                aria-pressed={lang === "jp"}
-              >
-                JP
-              </button>
-            </div>
           </div>
         </div>
 
@@ -519,37 +477,6 @@ export default function V2Portfolio() {
       </section>
       */}
 
-      {/* Section 6: Connect */}
-      <section
-        className="mb-16 v2-section-fade"
-        style={{ animationDelay: "0.58s" }}
-        aria-labelledby="connect-heading"
-      >
-        <h2
-          id="connect-heading"
-          className="text-xs font-semibold uppercase tracking-[0.1em] opacity-50 mb-6"
-        >
-          {content.connectTitle}
-        </h2>
-        <p className="text-[1.125rem] leading-[1.6] opacity-85">
-          <span>{content.connectLead} </span>
-          <a
-            href="mailto:mailtovijaymurugan@gmail.com"
-            className="underline underline-offset-[3px] mx-1 hover:opacity-70 transition-opacity font-medium"
-          >
-            {content.connectCta}
-          </a>
-          <span> {content.connectMid} </span>
-          <a
-            href="https://x.com/vijaymurugannn"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline underline-offset-[3px] mx-1 hover:opacity-70 transition-opacity font-medium"
-          >
-            {content.connectTail}
-          </a>
-        </p>
-      </section>
 
       {/* Footer matching Anand Mohanan's footer */}
       <footer className="mt-16 pt-8 border-t border-[#ece9e9] dark:border-[#323232] text-sm opacity-50 flex items-center justify-between">
